@@ -44,6 +44,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { useAuth } from '@clerk/clerk-react';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import PageVisitTracker from './components/common/PageVisitTracker';
 import { useCertifiStore } from './store/useCertifiStore';
 
 import Home from './pages/Home';
@@ -98,6 +99,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <PageVisitTracker site="certifi" />
         <AuthStoreSynchronizer />
         <SignedIn>
           <Suspense fallback={null}>
